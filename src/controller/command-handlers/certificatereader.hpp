@@ -43,6 +43,10 @@ signals:
 
 protected:
     void validateAndStoreOrigin(const QVariantMap& arguments);
+    // Only used in child classes to assert preconditions.
+    void requireValidCardInfoAndCertificate();
+
+    electronic_id::CardInfo::ptr cardInfo;
 
     QByteArray certificateDer;
     QSslCertificate certificate;
