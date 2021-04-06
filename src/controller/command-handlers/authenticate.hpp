@@ -37,12 +37,12 @@ public:
         CertificateReader::run(cardInfo);
     }
 
-    void connectSignals(WebEidUI* window) override;
+    void connectSignals(const WebEidUI* window) override;
     QVariantMap onConfirm(WebEidUI* window) override;
 
 signals:
     void verifyPinFailed(const electronic_id::VerifyPinFailed::Status status,
-                         const uint8_t retriesLeft);
+                         const quint8 retriesLeft);
 
 private:
     void validateAndStoreCertificate(const QVariantMap& args);
