@@ -40,6 +40,7 @@ class Application : public QApplication
 public:
     Application(int& argc, char** argv, const QString& name);
 
+    bool isDarkTheme() const;
     void loadTranslations(const QString& lang = {});
     CommandWithArgumentsPtr parseArgs();
     static void registerMetatypes();
@@ -56,3 +57,8 @@ signals:
 private:
     QTranslator* translator;
 };
+
+#if defined(qApp)
+#undef qApp
+#endif
+#define qApp (static_cast<Application*>(QCoreApplication::instance()))
